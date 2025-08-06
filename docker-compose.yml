@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  backend:
+    build: 
+      context: ./backend_/EcommerceApp_
+    image: ecommerce-app
+    container_name: springboot-container
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/jdbc_ecommerce
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Karan@123
+
+  frontend:
+    build: 
+      context: ./frontend_/ecomm-clone
+    image: my-angular-app
+    container_name: angular-container
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
